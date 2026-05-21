@@ -1,0 +1,26 @@
+# Vagrant
+.vagrant/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+*backup*
+*_antes_de_restaurar_*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# ZAP report generated folders
+2026-*-ZAP-Report-/

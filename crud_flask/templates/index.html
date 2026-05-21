@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD de Productos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>CRUD de Productos</h1>
+
+        <section class="actions">
+            <a class="btn primary" href="{{ url_for('crear') }}">Agregar producto</a>
+        </section>
+
+        <section class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{ producto["id"] }}</td>
+                        <td>{{ producto["nombre"] }}</td>
+                        <td>{{ producto["precio"] }}</td>
+                        <td>{{ producto["cantidad"] }}</td>
+                        <td class="table-actions">
+                            <a class="btn success" href="{{ url_for('editar', id=producto['id']) }}">Editar</a>
+
+                            <form method="POST" action="{{ url_for('eliminar', id=producto['id']) }}" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn danger" type="submit">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No hay productos registrados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
