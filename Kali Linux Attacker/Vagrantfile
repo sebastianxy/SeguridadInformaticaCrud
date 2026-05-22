@@ -1,0 +1,23 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "kalilinux/rolling"
+
+  config.vm.hostname = "kali-attacker"
+
+  config.vm.network "private_network", ip: "192.168.56.20"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "Kali Attacker"
+    vb.memory = "2048"
+    vb.cpus = 2
+  end
+
+  config.vm.provision "shell", inline: <<-SHELL
+    echo "Actualizando Kali..."
+    sudo apt-get update -y
+
+    echo "Instalando herramientas necesarias..."
+    sudo apt-get install -y hydra sqlmap curl nmap net-tools zaproxy firefox-esr
+
+    echo "Provisionamiento de Kali terminado."
+  SHELL
+end

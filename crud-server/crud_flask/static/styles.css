@@ -111,3 +111,12 @@ input {
     text-align: center;
     color: #555555;
 }
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}

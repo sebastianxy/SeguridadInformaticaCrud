@@ -2,11 +2,11 @@
 .vagrant/
 
 # Python
+venv/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-venv/
 .env
 
 # SQLite
@@ -17,10 +17,11 @@ venv/
 # Backups
 *backup*
 *_antes_de_restaurar_*
+*_con_evidencias*
 
 # System files
 .DS_Store
 Thumbs.db
 
-# ZAP report generated folders
+# ZAP reports generated folders
 2026-*-ZAP-Report-/
